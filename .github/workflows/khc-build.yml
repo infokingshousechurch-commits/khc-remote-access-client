@@ -1,0 +1,19 @@
+name: KHC Remote Access – build branded client
+
+# Started by hand only. Builds the KHC-branded RustDesk client (unsigned) and
+# attaches the installers to a pre-release named by the "tag" input.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Pre-release tag for the installers"
+        default: "khc-lab-1.5.5"
+        required: true
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.tag }}

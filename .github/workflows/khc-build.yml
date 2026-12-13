@@ -10,6 +10,10 @@ on:
         default: "khc-lab-1.5.5"
         required: true
 
+# Needed to create the pre-release and attach installers.
+permissions:
+  contents: write
+
 jobs:
   build:
     uses: ./.github/workflows/flutter-build.yml
